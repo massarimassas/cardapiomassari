@@ -4,6 +4,7 @@ export type FulfillmentMethod = 'delivery' | 'pickup';
 
 type CommercialRulesInput = {
   businessHours: PublicCatalog['business_hours'];
+  deliveryAddressComplete: boolean;
   deliveryZones: PublicCatalog['delivery_zones'];
   fulfillmentMethod: FulfillmentMethod | null;
   now: Date;
@@ -182,6 +183,7 @@ export function getStoreStatus(
 
 export function evaluateCommercialRules({
   businessHours,
+  deliveryAddressComplete,
   deliveryZones,
   fulfillmentMethod,
   now,
@@ -221,7 +223,10 @@ export function evaluateCommercialRules({
     validationMessage = 'A retirada não está disponível.';
     canContinue = false;
   } else if (fulfillmentMethod === 'delivery' && selectedDeliveryZone === null) {
-    validationMessage = 'Escolha uma região de entrega.';
+    validationMessage = 'Informe o CEP e calcule a taxa de entrega.';
+    canContinue = false;
+  } else if (fulfillmentMethod === 'delivery' && !deliveryAddressComplete) {
+    validationMessage = 'Informe o número do endereço de entrega.';
     canContinue = false;
   } else if (minimumOrderMissingCents > 0) {
     validationMessage = 'O pedido mínimo ainda não foi atingido.';

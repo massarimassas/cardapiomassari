@@ -1,4 +1,4 @@
-import { MapPin, ShoppingBag, Truck } from 'lucide-react';
+import { ShoppingBag, Truck } from 'lucide-react';
 
 import { Container } from '../../../components/layout/container';
 import { Badge } from '../../../components/ui/badge';
@@ -16,12 +16,13 @@ export function StoreHeader({ settings, status, store }: StoreHeaderProps) {
     <header className="store-hero">
       <Container className="store-hero__content">
         <div className="store-hero__brand">
-          <span className="store-hero__monogram" aria-hidden="true">
-            M
-          </span>
-          <div>
+          <div className="store-hero__identity">
             <p className="eyebrow">Massa artesanal</p>
-            <h1>{store.name}</h1>
+            <img
+              className="store-hero__logo"
+              src="/assets/massari/Logo_Massari_Verde.svg"
+              alt={store.name}
+            />
           </div>
         </div>
 
@@ -35,19 +36,13 @@ export function StoreHeader({ settings, status, store }: StoreHeaderProps) {
           {settings.delivery_enabled ? (
             <span>
               <Truck aria-hidden="true" />
-              Entrega disponível
+              Entrega disponível durante o horário de funcionamento.
             </span>
           ) : null}
           {settings.pickup_enabled ? (
             <span>
               <ShoppingBag aria-hidden="true" />
               Retirada disponível
-            </span>
-          ) : null}
-          {settings.address_text ? (
-            <span>
-              <MapPin aria-hidden="true" />
-              {settings.address_text}
             </span>
           ) : null}
         </div>

@@ -12,6 +12,12 @@ import { StoreHeader } from '../features/catalog/components/store-header';
 import { useCatalog } from '../features/catalog/hooks/use-catalog';
 import type { CatalogProduct, ProductSelection } from '../features/catalog/product-selection';
 import { getStoreStatus, type FulfillmentMethod } from '../features/commerce/commercial-rules';
+import {
+  emptyDeliveryAddress,
+  getDeliveryQuote,
+  type DeliveryAddress,
+  type DeliveryQuote,
+} from '../features/commerce/delivery-quote';
 import { useCurrentTime } from '../features/commerce/use-current-time';
 import { env } from '../lib/env';
 
@@ -25,6 +31,9 @@ export function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [fulfillmentMethod, setFulfillmentMethod] = useState<FulfillmentMethod | null>(null);
   const [selectedDeliveryZoneId, setSelectedDeliveryZoneId] = useState<string | null>(null);
+  const [deliveryAddress, setDeliveryAddress] =
+    useState<DeliveryAddress>(emptyDeliveryAddress);
+  const [deliveryQuote, setDeliveryQuote] = useState<DeliveryQuote>({ status: 'idle' });
   const now = useCurrentTime();
 
   if (catalogQuery.isPending) {
@@ -63,6 +72,13 @@ export function App() {
   }
 
   const catalog = catalogQuery.data;
+  const soleFulfillmentMethod =
+    catalog.settings.delivery_enabled && !catalog.settings.pickup_enabled
+      ? 'delivery'
+      : catalog.settings.pickup_enabled && !catalog.settings.delivery_enabled
+        ? 'pickup'
+        : null;
+  const effectiveFulfillmentMethod = fulfillmentMethod ?? soleFulfillmentMethod;
   const selectedCategoryId = activeCategoryId ?? catalog.categories[0]?.id ?? null;
   const storeStatus = getStoreStatus(
     catalog.settings,
@@ -132,19 +148,59 @@ export function App() {
         <CartDrawer
           businessHours={catalog.business_hours}
           currency={catalog.store.currency}
+          deliveryAddress={deliveryAddress}
+          deliveryQuote={deliveryQuote}
           deliveryZones={catalog.delivery_zones}
-          fulfillmentMethod={fulfillmentMethod}
+          fulfillmentMethod={effectiveFulfillmentMethod}
           now={now}
           selectedDeliveryZoneId={selectedDeliveryZoneId}
           settings={catalog.settings}
           storeName={catalog.store.name}
           timezone={catalog.store.timezone}
           onClose={() => setIsCartOpen(false)}
-          onDeliveryZoneChange={setSelectedDeliveryZoneId}
+          onCalculateDelivery={() => {
+            setDeliveryQuote({ status: 'loading' });
+
+            void getDeliveryQuote({
+              address: deliveryAddress,
+              deliveryZones: catalog.delivery_zones,
+              storeAddress: catalog.settings.address_text,
+              storeLatitude: catalog.settings.latitude,
+              storeLongitude: catalog.settings.longitude,
+            })
+              .then((result) => {
+                setDeliveryAddress(result.address);
+                setSelectedDeliveryZoneId(result.zone.id);
+                setDeliveryQuote({
+                  distanceKm: result.distanceKm,
+                  status: 'ready',
+                  zone: result.zone,
+                });
+              })
+              .catch((error: unknown) => {
+                setSelectedDeliveryZoneId(null);
+                setDeliveryQuote({
+                  message:
+                    error instanceof Error
+                      ? error.message
+                      : 'Não foi possível calcular a entrega.',
+                  status: 'error',
+                });
+              });
+          }}
+          onDeliveryAddressChange={(address) => {
+            const postalCodeChanged = address.postalCode !== deliveryAddress.postalCode;
+            setDeliveryAddress(address);
+            if (postalCodeChanged) {
+              setSelectedDeliveryZoneId(null);
+              setDeliveryQuote({ status: 'idle' });
+            }
+          }}
           onFulfillmentMethodChange={(method) => {
             setFulfillmentMethod(method);
             if (method === 'pickup') {
               setSelectedDeliveryZoneId(null);
+              setDeliveryQuote({ status: 'idle' });
             }
           }}
           onEdit={(item) => {

@@ -37,6 +37,7 @@
   border-radius: 50%;
   color: var(--color-green-950);
   background: var(--color-cream-200);
+  font-family: var(--font-body);
   font-size: 0.7rem;
 }
 
@@ -80,7 +81,7 @@
 .cart-drawer__header h2 {
   margin-bottom: 0;
   color: var(--color-green-950);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-brand);
   font-size: 1.75rem;
   line-height: 1;
 }
@@ -126,7 +127,7 @@
 .cart-empty h3 {
   margin-bottom: 0.4rem;
   color: var(--color-green-950);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-brand);
   font-size: 1.4rem;
 }
 
@@ -160,7 +161,7 @@
 .cart-item__heading h3 {
   margin-bottom: 0.25rem;
   color: var(--color-green-950);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-brand);
   font-size: 1.12rem;
 }
 
@@ -271,7 +272,7 @@
 
 .cart-summary__total strong {
   color: var(--color-green-950);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-body);
   font-size: 1.55rem;
 }
 

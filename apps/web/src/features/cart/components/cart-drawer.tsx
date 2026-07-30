@@ -6,6 +6,7 @@ import { QuantitySelector } from '../../../components/ui/quantity-selector';
 import { CheckoutForm } from '../../checkout/components/checkout-form';
 import { FulfillmentSelector } from '../../commerce/components/fulfillment-selector';
 import { evaluateCommercialRules, type FulfillmentMethod } from '../../commerce/commercial-rules';
+import type { DeliveryAddress, DeliveryQuote } from '../../commerce/delivery-quote';
 import type { PublicCatalog } from '../../catalog/types';
 import type { CartItem } from '../types';
 import { useCart } from '../use-cart';
@@ -13,6 +14,8 @@ import { useCart } from '../use-cart';
 type CartDrawerProps = {
   businessHours: PublicCatalog['business_hours'];
   currency: string;
+  deliveryAddress: DeliveryAddress;
+  deliveryQuote: DeliveryQuote;
   deliveryZones: PublicCatalog['delivery_zones'];
   fulfillmentMethod: FulfillmentMethod | null;
   now: Date;
@@ -21,7 +24,8 @@ type CartDrawerProps = {
   storeName: string;
   timezone: string;
   onClose: () => void;
-  onDeliveryZoneChange: (zoneId: string) => void;
+  onCalculateDelivery: () => void;
+  onDeliveryAddressChange: (address: DeliveryAddress) => void;
   onEdit: (item: CartItem) => void;
   onFulfillmentMethodChange: (method: FulfillmentMethod) => void;
 };
@@ -36,11 +40,14 @@ function formatPrice(value: number, currency: string) {
 export function CartDrawer({
   businessHours,
   currency,
+  deliveryAddress,
+  deliveryQuote,
   deliveryZones,
   fulfillmentMethod,
   now,
   onClose,
-  onDeliveryZoneChange,
+  onCalculateDelivery,
+  onDeliveryAddressChange,
   onEdit,
   onFulfillmentMethodChange,
   selectedDeliveryZoneId,
@@ -52,6 +59,7 @@ export function CartDrawer({
   const [isReadyForCheckout, setIsReadyForCheckout] = useState(false);
   const commercial = evaluateCommercialRules({
     businessHours,
+    deliveryAddressComplete: deliveryAddress.number.trim().length > 0,
     deliveryZones,
     fulfillmentMethod,
     now,
@@ -114,6 +122,7 @@ export function CartDrawer({
           {showCheckout ? (
             <CheckoutForm
               currency={currency}
+              deliveryAddress={deliveryAddress}
               deliveryFeeCents={commercial.deliveryFeeCents}
               deliveryZoneName={commercial.selectedDeliveryZone?.name ?? null}
               fulfillmentMethod={fulfillmentMethod}
@@ -183,11 +192,12 @@ export function CartDrawer({
               </div>
 
               <FulfillmentSelector
-                deliveryZones={deliveryZones}
+                deliveryAddress={deliveryAddress}
+                deliveryQuote={deliveryQuote}
                 method={fulfillmentMethod}
-                selectedDeliveryZoneId={selectedDeliveryZoneId}
                 settings={settings}
-                onDeliveryZoneChange={onDeliveryZoneChange}
+                onCalculateDelivery={onCalculateDelivery}
+                onDeliveryAddressChange={onDeliveryAddressChange}
                 onMethodChange={onFulfillmentMethodChange}
               />
             </>

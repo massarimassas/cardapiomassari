@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
 import type { CartItem } from '../../cart/types';
 import type { FulfillmentMethod } from '../../commerce/commercial-rules';
+import type { DeliveryAddress } from '../../commerce/delivery-quote';
 import {
   buildWhatsAppOrderMessage,
   buildWhatsAppOrderUrl,
@@ -13,6 +14,7 @@ import { validateCheckoutCustomer, type CheckoutErrors } from '../checkout-valid
 
 type CheckoutFormProps = {
   currency: string;
+  deliveryAddress: DeliveryAddress;
   deliveryFeeCents: number;
   deliveryZoneName: string | null;
   fulfillmentMethod: FulfillmentMethod;
@@ -25,12 +27,17 @@ type CheckoutFormProps = {
 };
 
 const initialCustomer: CheckoutCustomer = {
+  addressCity: '',
   addressComplement: '',
   addressNeighborhood: '',
   addressNumber: '',
+  addressPostalCode: '',
   addressStreet: '',
   name: '',
   notes: '',
+  paymentCardType: '',
+  paymentChangeFor: '',
+  paymentMethod: '',
   phone: '',
 };
 
@@ -43,6 +50,7 @@ function formatPrice(value: number, currency: string) {
 
 export function CheckoutForm({
   currency,
+  deliveryAddress,
   deliveryFeeCents,
   deliveryZoneName,
   fulfillmentMethod,
@@ -53,7 +61,15 @@ export function CheckoutForm({
   totalCents,
   whatsappNumber,
 }: CheckoutFormProps) {
-  const [customer, setCustomer] = useState(initialCustomer);
+  const [customer, setCustomer] = useState<CheckoutCustomer>({
+    ...initialCustomer,
+    addressCity: deliveryAddress.city,
+    addressComplement: deliveryAddress.complement,
+    addressNeighborhood: deliveryAddress.neighborhood,
+    addressNumber: deliveryAddress.number,
+    addressPostalCode: deliveryAddress.postalCode,
+    addressStreet: deliveryAddress.street,
+  });
   const [errors, setErrors] = useState<CheckoutErrors>({});
 
   function updateField(field: keyof CheckoutCustomer, value: string) {
@@ -128,6 +144,19 @@ export function CheckoutForm({
           </div>
 
           <label>
+            <span>CEP *</span>
+            <input
+              autoComplete="postal-code"
+              inputMode="numeric"
+              value={customer.addressPostalCode}
+              onChange={(event) => updateField('addressPostalCode', event.target.value)}
+            />
+            {errors.addressPostalCode ? (
+              <small role="alert">{errors.addressPostalCode}</small>
+            ) : null}
+          </label>
+
+          <label>
             <span>Rua *</span>
             <input
               autoComplete="address-line1"
@@ -167,8 +196,100 @@ export function CheckoutForm({
               <small role="alert">{errors.addressNeighborhood}</small>
             ) : null}
           </label>
+
+          <label>
+            <span>Cidade *</span>
+            <input
+              autoComplete="address-level2"
+              value={customer.addressCity}
+              onChange={(event) => updateField('addressCity', event.target.value)}
+            />
+            {errors.addressCity ? <small role="alert">{errors.addressCity}</small> : null}
+          </label>
         </section>
       ) : null}
+
+      <section className="checkout-section" aria-labelledby="payment-title">
+        <div>
+          <p className="eyebrow">Pagamento</p>
+          <h3 id="payment-title">Como você vai pagar?</h3>
+        </div>
+
+        <div className="checkout-options" role="radiogroup" aria-label="Forma de pagamento">
+          {[
+            ['pix', 'PIX'],
+            ['cash', 'Dinheiro'],
+            ['card', 'Cartão'],
+          ].map(([value, label]) => (
+            <label
+              className={`checkout-option ${
+                customer.paymentMethod === value ? 'is-selected' : ''
+              }`}
+              key={value}
+            >
+              <input
+                checked={customer.paymentMethod === value}
+                name="payment-method"
+                type="radio"
+                value={value}
+                onChange={() =>
+                  updateField('paymentMethod', value as CheckoutCustomer['paymentMethod'])
+                }
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+        {errors.paymentMethod ? <small role="alert">{errors.paymentMethod}</small> : null}
+
+        {customer.paymentMethod === 'cash' ? (
+          <label>
+            <span>Troco para</span>
+            <input
+              inputMode="decimal"
+              placeholder="Ex.: R$ 100,00 (opcional)"
+              value={customer.paymentChangeFor}
+              onChange={(event) => updateField('paymentChangeFor', event.target.value)}
+            />
+            <small>Deixe vazio se não precisar de troco.</small>
+          </label>
+        ) : null}
+
+        {customer.paymentMethod === 'card' ? (
+          <>
+            <div className="checkout-options" role="radiogroup" aria-label="Tipo do cartão">
+              {[
+                ['credit', 'Crédito'],
+                ['debit', 'Débito'],
+              ].map(([value, label]) => (
+                <label
+                  className={`checkout-option ${
+                    customer.paymentCardType === value ? 'is-selected' : ''
+                  }`}
+                  key={value}
+                >
+                  <input
+                    checked={customer.paymentCardType === value}
+                    name="payment-card-type"
+                    type="radio"
+                    value={value}
+                    onChange={() =>
+                      updateField(
+                        'paymentCardType',
+                        value as CheckoutCustomer['paymentCardType'],
+                      )
+                    }
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+            {errors.paymentCardType ? (
+              <small role="alert">{errors.paymentCardType}</small>
+            ) : null}
+          </>
+        ) : null}
+      </section>
 
       <section className="checkout-section" aria-labelledby="notes-title">
         <div>

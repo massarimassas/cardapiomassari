@@ -2,12 +2,17 @@ import type { CartItem } from '../cart/types';
 import type { FulfillmentMethod } from '../commerce/commercial-rules';
 
 export type CheckoutCustomer = {
+  addressCity: string;
   addressComplement: string;
   addressNeighborhood: string;
   addressNumber: string;
+  addressPostalCode: string;
   addressStreet: string;
   name: string;
   notes: string;
+  paymentCardType: '' | 'credit' | 'debit';
+  paymentChangeFor: string;
+  paymentMethod: '' | 'pix' | 'cash' | 'card';
   phone: string;
 };
 
@@ -49,6 +54,28 @@ function buildItemLines(item: CartItem, index: number, currency: string) {
   return lines;
 }
 
+function getPaymentDescription(customer: CheckoutCustomer) {
+  if (customer.paymentMethod === 'pix') {
+    return ['*Pagamento:* PIX'];
+  }
+
+  if (customer.paymentMethod === 'cash') {
+    const lines = ['*Pagamento:* Dinheiro'];
+    lines.push(
+      customer.paymentChangeFor.trim()
+        ? `*Troco para:* ${customer.paymentChangeFor.trim()}`
+        : '*Troco:* Não precisa',
+    );
+    return lines;
+  }
+
+  return [
+    `*Pagamento:* Cartão de ${
+      customer.paymentCardType === 'credit' ? 'crédito' : 'débito'
+    }`,
+  ];
+}
+
 export function buildWhatsAppOrderMessage({
   currency,
   customer,
@@ -69,6 +96,7 @@ export function buildWhatsAppOrderMessage({
   lines.push(`*Modalidade:* ${fulfillmentMethod === 'delivery' ? 'Entrega' : 'Retirada'}`);
 
   if (fulfillmentMethod === 'delivery') {
+    lines.push(`*CEP:* ${customer.addressPostalCode.trim()}`);
     lines.push(`*Endereço:* ${customer.addressStreet.trim()}, ${customer.addressNumber.trim()}`);
 
     if (customer.addressComplement.trim()) {
@@ -76,6 +104,7 @@ export function buildWhatsAppOrderMessage({
     }
 
     lines.push(`*Bairro:* ${customer.addressNeighborhood.trim()}`);
+    lines.push(`*Cidade:* ${customer.addressCity.trim()}`);
 
     if (deliveryZoneName) {
       lines.push(`*Região:* ${deliveryZoneName}`);
@@ -95,6 +124,7 @@ export function buildWhatsAppOrderMessage({
   }
 
   lines.push(`*Total:* ${formatPrice(totalCents, currency)}`);
+  lines.push('', ...getPaymentDescription(customer));
 
   if (customer.notes.trim()) {
     lines.push('', `*Observações:* ${customer.notes.trim()}`);

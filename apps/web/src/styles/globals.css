@@ -1,4 +1,23 @@
+@font-face {
+  font-family: 'Rorenza Rough';
+  src: url('/assets/fonts/Rorenza-Rough.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Certia';
+  src: url('/assets/fonts/Certia-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --font-brand: 'Rorenza Rough', Georgia, 'Times New Roman', serif;
+  --font-body: 'Certia', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
   --color-green-950: #173513;
   --color-green-800: #2c5425;
   --color-green-700: #3b6933;
@@ -15,14 +34,7 @@
   --radius-lg: 1.5rem;
   color: var(--color-ink);
   background: var(--color-cream-100);
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+  font-family: var(--font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -45,7 +57,23 @@ body {
 }
 
 button {
+  font-family: var(--font-brand);
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 400;
+}
+
+input,
+select,
+textarea {
   font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-brand);
+  font-weight: 400;
 }
 
 h1,
@@ -64,7 +92,8 @@ p {
   margin-bottom: 0.5rem;
   color: var(--color-green-700);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-family: var(--font-brand);
+  font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -81,7 +110,7 @@ p {
 .app-state h1 {
   margin-bottom: 0.75rem;
   color: var(--color-green-950);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-brand);
   font-size: clamp(2rem, 8vw, 3.5rem);
   line-height: 1;
 }
