@@ -1,0 +1,56 @@
+project_id = "cardapio-digital-massari"
+
+[api]
+enabled = true
+port = 55321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[db.seed]
+enabled = false
+sql_paths = []
+
+[studio]
+enabled = true
+port = 55323
+api_url = "http://127.0.0.1"
+
+[local_smtp]
+enabled = true
+port = 55324
+smtp_port = 55325
+pop3_port = 55326
+
+[analytics]
+enabled = true
+port = 55327
+backend = "postgres"
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["http://127.0.0.1:3000"]
+enable_signup = false
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[storage.buckets.catalog-media]
+public = true
+file_size_limit = "5MiB"
+allowed_mime_types = ["image/avif", "image/webp", "image/jpeg", "image/png"]
+
+[edge_runtime]
+enabled = false
+policy = "per_worker"

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Massari | Cardápio Online</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="menu-area">
+      <header class="hero">
+        <div>
+          <img class="brand-mark" src="./assets/massari/Logo_Massari_Verde.svg" alt="Massari massa artesanal" />
+          <h1 class="brand-word">Cardápio</h1>
+          <p>Escolha suas pizzas, confira o pedido e envie tudo pronto pelo WhatsApp da pizzaria.</p>
+          <p class="craft-note">Todas as pizzas são preparadas com massa artesanal da casa.</p>
+        </div>
+
+        <aside class="service-panel">
+          <h2>Entrega no Rio de Janeiro</h2>
+          <p id="coverageIntro">Atendimento em Santa Margarida e bairros vizinhos.</p>
+          <p class="service-list" id="coverageList"></p>
+          <span class="store-status" id="storeStatusHero">Verificando horário</span>
+        </aside>
+      </header>
+
+      <nav class="tabs" aria-label="Categorias do cardápio">
+        <button class="tab is-active" type="button" data-category="pizzas">Pizzas</button>
+        <button class="tab" type="button" data-category="drinks">Bebidas</button>
+      </nav>
+
+      <div class="menu-grid" id="menu"></div>
+    </section>
+
+    <aside class="cart" aria-label="Seu pedido" id="cart">
+      <div class="cart-header">
+        <h2>Seu pedido</h2>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+
+      <div class="cart-items" id="cartItems">
+        <div class="empty">Selecione um item para montar o pedido.</div>
+      </div>
+
+      <div class="upsell" id="upsellBox" hidden></div>
+
+      <div class="hours-box">
+        <strong id="storeStatusCart">Verificando horário</strong>
+        <span id="hoursText"></span>
+      </div>
+
+      <form class="customer-form" id="customerForm">
+        <div>
+          <label for="customerName">Nome</label>
+          <input id="customerName" name="customerName" autocomplete="name" placeholder="Seu nome" />
+        </div>
+        <div>
+          <label for="deliveryAddress">Endereço de entrega</label>
+          <textarea id="deliveryAddress" name="deliveryAddress" rows="3" placeholder="Rua, número, bairro e referência"></textarea>
+          <p class="delivery-status" id="deliveryStatus">Informe o endereço para calcular a taxa de entrega.</p>
+        </div>
+        <div>
+          <label for="payment">Pagamento</label>
+          <select id="payment" name="payment"></select>
+        </div>
+        <div>
+          <label for="notes">Observações</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Ex: tirar cebola, troco para R$ 50"></textarea>
+        </div>
+      </form>
+
+      <div class="summary-row">
+        <span>Produtos</span>
+        <strong id="subtotal">R$ 0,00</strong>
+      </div>
+      <div class="summary-row">
+        <span>Entrega</span>
+        <strong id="deliveryFee">Informe o endereço</strong>
+      </div>
+      <div class="total-row">
+        <span>Total</span>
+        <span id="total">R$ 0,00</span>
+      </div>
+
+      <button class="checkout-btn" id="checkoutBtn" type="button">Finalizar no WhatsApp</button>
+      <a class="fallback-link" id="fallbackLink" href="#" target="_blank" rel="noreferrer">Abrir pelo WhatsApp Web</a>
+      <button class="clear-btn" id="clearBtn" type="button">Limpar pedido</button>
+      <p class="note">Ao finalizar, o pedido abre no WhatsApp da Massari pronto para envio.</p>
+    </aside>
+  </main>
+
+  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+    <span id="mobileCartSummary">Seu pedido: R$ 0,00</span>
+    <button type="button" id="mobileCartButton">Ver pedido</button>
+  </div>
+
+  <script src="./data/store-config.js"></script>
+  <script src="./data/menu.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

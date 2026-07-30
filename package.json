@@ -1,0 +1,24 @@
+{
+  "name": "massari",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @massari/web",
+    "dev": "npm run dev --workspace @massari/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "npm run lint --workspace @massari/web",
+    "typecheck": "npm run typecheck --workspace @massari/web"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "supabase": "^2.110.0",
+    "typescript": "~5.8.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

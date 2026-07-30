@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Massari | Painel Administrativo</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="admin-page">
+  <main class="admin-layout" aria-label="Painel administrativo Massari">
+    <aside class="admin-sidebar">
+      <img src="./assets/massari/Logo_Massari_Verde.svg" alt="Massari massa artesanal" />
+      <nav aria-label="Áreas do painel">
+        <button class="admin-nav is-active" type="button" data-admin-section="store">Loja</button>
+        <button class="admin-nav" type="button" data-admin-section="products">Produtos</button>
+        <button class="admin-nav" type="button" data-admin-section="metrics">Métricas</button>
+        <button class="admin-nav" type="button" data-admin-section="backup">Backup</button>
+      </nav>
+      <a class="admin-close" href="./index.html">Ver cardápio</a>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-titlebar">
+        <div>
+          <p class="admin-kicker">Massari</p>
+          <h1>Painel administrativo</h1>
+        </div>
+        <button class="admin-action" id="saveAdminConfig" type="button">Salvar alterações</button>
+      </header>
+
+      <section class="admin-section is-active" data-admin-panel="store">
+        <div class="admin-panel-head">
+          <h2>Loja</h2>
+          <p>Controle atendimento, entrega, cobertura e horários.</p>
+        </div>
+
+        <div class="admin-cards-grid">
+          <article class="admin-card-block">
+            <h3>Status</h3>
+            <label for="adminStoreMode">Funcionamento</label>
+            <select id="adminStoreMode">
+              <option value="auto">Seguir horário</option>
+              <option value="open">Forçar aberta</option>
+              <option value="closed">Forçar fechada</option>
+            </select>
+          </article>
+
+          <article class="admin-card-block">
+            <h3>Entrega</h3>
+            <div class="admin-row">
+              <div>
+                <label for="adminRadiusKm">Raio menor</label>
+                <input id="adminRadiusKm" type="number" min="0" step="0.1" />
+              </div>
+              <div>
+                <label for="adminNearFee">Taxa dentro do raio</label>
+                <input id="adminNearFee" type="number" min="0" step="0.5" />
+              </div>
+              <div>
+                <label for="adminFarFee">Taxa fora do raio</label>
+                <input id="adminFarFee" type="number" min="0" step="0.5" />
+              </div>
+            </div>
+          </article>
+
+          <article class="admin-card-block">
+            <h3>Cobertura</h3>
+            <label for="adminCoverageIntro">Texto de cobertura</label>
+            <input id="adminCoverageIntro" type="text" />
+            <label for="adminCoverageAreas">Bairros e regiões atendidas</label>
+            <textarea id="adminCoverageAreas" rows="3" placeholder="Separe por vírgula"></textarea>
+          </article>
+
+          <article class="admin-card-block">
+            <h3>Horários</h3>
+            <div class="admin-hours" id="adminHours"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-section" data-admin-panel="products">
+        <div class="admin-panel-head">
+          <h2>Produtos</h2>
+          <button class="admin-action" id="addProductButton" type="button">Adicionar produto</button>
+        </div>
+        <div class="admin-products-list" id="adminProducts"></div>
+      </section>
+
+      <section class="admin-section" data-admin-panel="metrics">
+        <div class="admin-panel-head">
+          <h2>Métricas locais</h2>
+          <p>Dados registrados neste navegador.</p>
+        </div>
+        <div class="metric-list" id="metricList"></div>
+      </section>
+
+      <section class="admin-section" data-admin-panel="backup">
+        <div class="admin-panel-head">
+          <h2>Backup</h2>
+          <p>Exporte ou importe as configurações enquanto não houver banco de dados.</p>
+        </div>
+        <div class="admin-row">
+          <button class="admin-action" id="exportAdminData" type="button">Exportar dados</button>
+          <button class="admin-action secondary" id="importAdminData" type="button">Importar dados</button>
+          <button class="admin-action secondary" id="resetAdminData" type="button">Limpar ajustes locais</button>
+        </div>
+        <textarea id="adminDataBox" rows="8" placeholder="Cole aqui o JSON exportado para restaurar configurações."></textarea>
+      </section>
+    </section>
+  </main>
+
+  <script src="./data/store-config.js"></script>
+  <script src="./data/menu.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+import { MapPin, ShoppingBag, Truck } from 'lucide-react';
+
+import { Container } from '../../../components/layout/container';
+import { Badge } from '../../../components/ui/badge';
+import type { StoreStatus } from '../../commerce/commercial-rules';
+import type { PublicCatalog } from '../types';
+
+type StoreHeaderProps = {
+  settings: PublicCatalog['settings'];
+  status: StoreStatus;
+  store: PublicCatalog['store'];
+};
+
+export function StoreHeader({ settings, status, store }: StoreHeaderProps) {
+  return (
+    <header className="store-hero">
+      <Container className="store-hero__content">
+        <div className="store-hero__brand">
+          <span className="store-hero__monogram" aria-hidden="true">
+            M
+          </span>
+          <div>
+            <p className="eyebrow">Massa artesanal</p>
+            <h1>{store.name}</h1>
+          </div>
+        </div>
+
+        <div className="store-hero__intro">
+          <Badge tone={status.isOpen ? 'positive' : 'attention'}>{status.label}</Badge>
+          <p>{status.detail}</p>
+          {settings.coverage_intro ? <p>{settings.coverage_intro}</p> : null}
+        </div>
+
+        <div className="store-hero__details" aria-label="Informações de atendimento">
+          {settings.delivery_enabled ? (
+            <span>
+              <Truck aria-hidden="true" />
+              Entrega disponível
+            </span>
+          ) : null}
+          {settings.pickup_enabled ? (
+            <span>
+              <ShoppingBag aria-hidden="true" />
+              Retirada disponível
+            </span>
+          ) : null}
+          {settings.address_text ? (
+            <span>
+              <MapPin aria-hidden="true" />
+              {settings.address_text}
+            </span>
+          ) : null}
+        </div>
+      </Container>
+    </header>
+  );
+}
