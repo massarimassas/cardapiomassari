@@ -69,11 +69,7 @@ function getPaymentDescription(customer: CheckoutCustomer) {
     return lines;
   }
 
-  return [
-    `*Pagamento:* Cartão de ${
-      customer.paymentCardType === 'credit' ? 'crédito' : 'débito'
-    }`,
-  ];
+  return [`*Pagamento:* Cartão de ${customer.paymentCardType === 'credit' ? 'crédito' : 'débito'}`];
 }
 
 export function buildWhatsAppOrderMessage({

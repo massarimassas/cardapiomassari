@@ -52,20 +52,13 @@ export function DeliveryAddressForm({
             placeholder="00000-000"
             value={address.postalCode}
             onBlur={() => {
-              if (
-                normalizePostalCode(address.postalCode).length === 8 &&
-                quote.status === 'idle'
-              ) {
+              if (normalizePostalCode(address.postalCode).length === 8 && quote.status === 'idle') {
                 onCalculate();
               }
             }}
             onChange={updateField('postalCode')}
           />
-          <button
-            disabled={quote.status === 'loading'}
-            type="button"
-            onClick={onCalculate}
-          >
+          <button disabled={quote.status === 'loading'} type="button" onClick={onCalculate}>
             {quote.status === 'loading' ? 'Calculando…' : 'Calcular'}
           </button>
         </div>
@@ -74,9 +67,7 @@ export function DeliveryAddressForm({
       {address.street || address.neighborhood || address.city ? (
         <div className="delivery-address__resolved">
           <strong>{address.street || 'Endereço localizado'}</strong>
-          <span>
-            {[address.neighborhood, address.city].filter(Boolean).join(' · ')}
-          </span>
+          <span>{[address.neighborhood, address.city].filter(Boolean).join(' · ')}</span>
         </div>
       ) : null}
 

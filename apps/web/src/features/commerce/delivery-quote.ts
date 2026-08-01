@@ -60,9 +60,7 @@ export function normalizePostalCode(value: string) {
 
 export function formatPostalCode(value: string) {
   const normalized = normalizePostalCode(value);
-  return normalized.length > 5
-    ? `${normalized.slice(0, 5)}-${normalized.slice(5)}`
-    : normalized;
+  return normalized.length > 5 ? `${normalized.slice(0, 5)}-${normalized.slice(5)}` : normalized;
 }
 
 async function lookupPostalCode(postalCode: string) {
@@ -102,10 +100,7 @@ async function lookupPostalCodeCoordinates(
   }
 
   const embeddedCoordinates = address.location.coordinates;
-  if (
-    embeddedCoordinates.latitude !== undefined &&
-    embeddedCoordinates.longitude !== undefined
-  ) {
+  if (embeddedCoordinates.latitude !== undefined && embeddedCoordinates.longitude !== undefined) {
     const coordinates = {
       latitude: embeddedCoordinates.latitude,
       longitude: embeddedCoordinates.longitude,
@@ -172,17 +167,12 @@ function calculateDistanceKm(origin: Coordinates, destination: Coordinates) {
   const destinationLatitude = toRadians(destination.latitude);
   const haversine =
     Math.sin(latitudeDelta / 2) ** 2 +
-    Math.cos(originLatitude) *
-      Math.cos(destinationLatitude) *
-      Math.sin(longitudeDelta / 2) ** 2;
+    Math.cos(originLatitude) * Math.cos(destinationLatitude) * Math.sin(longitudeDelta / 2) ** 2;
 
   return earthRadiusKm * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
 }
 
-function selectZoneByDistance(
-  zones: PublicCatalog['delivery_zones'],
-  distanceKm: number,
-) {
+function selectZoneByDistance(zones: PublicCatalog['delivery_zones'], distanceKm: number) {
   if (zones.length === 0) {
     return null;
   }
@@ -208,10 +198,7 @@ export async function getDeliveryQuote({
   storeLongitude: number | null;
 }) {
   const destination = await lookupPostalCode(address.postalCode);
-  const destinationCoordinates = await lookupPostalCodeCoordinates(
-    address.postalCode,
-    destination,
-  );
+  const destinationCoordinates = await lookupPostalCodeCoordinates(address.postalCode, destination);
   let origin: Coordinates;
 
   if (storeLatitude !== null && storeLongitude !== null) {

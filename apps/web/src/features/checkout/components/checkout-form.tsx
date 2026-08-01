@@ -222,9 +222,7 @@ export function CheckoutForm({
             ['card', 'Cartão'],
           ].map(([value, label]) => (
             <label
-              className={`checkout-option ${
-                customer.paymentMethod === value ? 'is-selected' : ''
-              }`}
+              className={`checkout-option ${customer.paymentMethod === value ? 'is-selected' : ''}`}
               key={value}
             >
               <input
@@ -274,19 +272,14 @@ export function CheckoutForm({
                     type="radio"
                     value={value}
                     onChange={() =>
-                      updateField(
-                        'paymentCardType',
-                        value as CheckoutCustomer['paymentCardType'],
-                      )
+                      updateField('paymentCardType', value as CheckoutCustomer['paymentCardType'])
                     }
                   />
                   <span>{label}</span>
                 </label>
               ))}
             </div>
-            {errors.paymentCardType ? (
-              <small role="alert">{errors.paymentCardType}</small>
-            ) : null}
+            {errors.paymentCardType ? <small role="alert">{errors.paymentCardType}</small> : null}
           </>
         ) : null}
       </section>

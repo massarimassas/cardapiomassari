@@ -31,8 +31,7 @@ export function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [fulfillmentMethod, setFulfillmentMethod] = useState<FulfillmentMethod | null>(null);
   const [selectedDeliveryZoneId, setSelectedDeliveryZoneId] = useState<string | null>(null);
-  const [deliveryAddress, setDeliveryAddress] =
-    useState<DeliveryAddress>(emptyDeliveryAddress);
+  const [deliveryAddress, setDeliveryAddress] = useState<DeliveryAddress>(emptyDeliveryAddress);
   const [deliveryQuote, setDeliveryQuote] = useState<DeliveryQuote>({ status: 'idle' });
   const now = useCurrentTime();
 
@@ -181,9 +180,7 @@ export function App() {
                 setSelectedDeliveryZoneId(null);
                 setDeliveryQuote({
                   message:
-                    error instanceof Error
-                      ? error.message
-                      : 'Não foi possível calcular a entrega.',
+                    error instanceof Error ? error.message : 'Não foi possível calcular a entrega.',
                   status: 'error',
                 });
               });
