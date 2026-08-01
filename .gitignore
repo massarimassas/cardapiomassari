@@ -23,3 +23,8 @@ Thumbs.db
 .vscode/
 !.vscode/extensions.json
 
+# Local agent and workspace state
+.agents/
+.codex/
+work/
+.supabase/
