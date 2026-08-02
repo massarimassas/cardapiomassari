@@ -351,7 +351,10 @@ forem mais necessárias.
    validar `checksums.sha256`.
 4. Conferir manifesto, commit, `catalog_version` e compatibilidade das ferramentas.
 5. Criar projeto Supabase vazio e isolado na região aprovada.
-6. Aplicar as configurações prévias necessárias indicadas no inventário.
+6. Aplicar as configurações prévias necessárias indicadas no inventário. Ao criar o
+   projeto de recuperação, desabilitar **Automatically expose new tables** antes de
+   restaurar o schema; caso contrário, o projeto novo poderá conceder privilégios que
+   não existem na origem.
 7. Obter a connection string de destino por canal seguro.
 
 ### 14.2 Restaurar banco
@@ -372,6 +375,17 @@ psql --dbname="[TARGET_CONNECTION_STRING]" --file=data.sql
 
 Registrar toda mensagem de erro sem incluir a URL de conexão. Erros de objeto já
 existente em schemas gerenciados devem ser analisados, não ignorados genericamente.
+
+O dump lógico padrão não preserva a tabela interna
+`supabase_migrations.schema_migrations`. Depois de restaurar e validar o schema, a
+equipe deve reconstruir o histórico exclusivamente a partir das migrations versionadas
+no mesmo commit do manifesto, usando `supabase migration repair --status applied`. A
+quantidade e a última versão devem ser verificadas antes de qualquer `db push`.
+
+O `roles.sql` pode conter operações sobre papéis gerenciados que o usuário `postgres`
+do projeto não tem permissão para repetir. Cada erro deve ser avaliado individualmente.
+Se o privilégio já existir no destino, registrar a equivalência; nunca remover
+genericamente `ON_ERROR_STOP` nem ignorar o arquivo inteiro.
 
 ### 14.3 Restaurar Storage
 
@@ -514,6 +528,7 @@ primeiro teste real, que são gates da RC1.
 
 - [Runbook operacional](./runbook.md)
 - [Processo de release](./release-process.md)
+- [Primeiro teste real de restauração](./restore-tests/2026-08-02-initial-restore-validation.md)
 - [ADR-005 — Estratégia de Storage](../adr/ADR-005-storage-strategy.md)
 - [ADR-006 — Convenções de banco](../adr/ADR-006-database-conventions.md)
 - [ADR-012 — Contrato do catálogo público](../adr/ADR-012-public-catalog-contract.md)
