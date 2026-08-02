@@ -351,7 +351,10 @@ forem mais necessárias.
    validar `checksums.sha256`.
 4. Conferir manifesto, commit, `catalog_version` e compatibilidade das ferramentas.
 5. Criar projeto Supabase vazio e isolado na região aprovada.
-6. Aplicar as configurações prévias necessárias indicadas no inventário.
+6. Aplicar as configurações prévias necessárias indicadas no inventário. Ao criar o
+   projeto de recuperação, desabilitar **Automatically expose new tables** antes de
+   restaurar o schema; caso contrário, o projeto novo poderá conceder privilégios que
+   não existem na origem.
 7. Obter a connection string de destino por canal seguro.
 
 ### 14.2 Restaurar banco
@@ -372,6 +375,17 @@ psql --dbname="[TARGET_CONNECTION_STRING]" --file=data.sql
 
 Registrar toda mensagem de erro sem incluir a URL de conexão. Erros de objeto já
 existente em schemas gerenciados devem ser analisados, não ignorados genericamente.
+
+O dump lógico padrão não preserva a tabela interna
+`supabase_migrations.schema_migrations`. Depois de restaurar e validar o schema, a
+equipe deve reconstruir o histórico exclusivamente a partir das migrations versionadas
+no mesmo commit do manifesto, usando `supabase migration repair --status applied`. A
+quantidade e a última versão devem ser verificadas antes de qualquer `db push`.
+
+O `roles.sql` pode conter operações sobre papéis gerenciados que o usuário `postgres`
+do projeto não tem permissão para repetir. Cada erro deve ser avaliado individualmente.
+Se o privilégio já existir no destino, registrar a equivalência; nunca remover
+genericamente `ON_ERROR_STOP` nem ignorar o arquivo inteiro.
 
 ### 14.3 Restaurar Storage
 
@@ -498,22 +512,27 @@ Observações e ações necessárias:
 A Sprint 3B.5 e a estratégia de backup só podem ser consideradas operacionalmente
 aprovadas para RC1 quando:
 
-- [ ] destino off-site e responsáveis foram definidos;
-- [ ] uma geração completa foi produzida sem segredos;
-- [ ] banco e estado do Storage foram preservados;
-- [ ] checksums e criptografia foram verificados;
-- [ ] a restauração foi executada em projeto isolado;
-- [ ] RPC, RLS, catálogo e smoke test foram aprovados;
-- [ ] RPO de 24 horas e RTO de 4 horas foram demonstrados;
-- [ ] registro e evidências do teste foram preservados.
+- [x] destino off-site e responsáveis foram definidos;
+- [x] uma geração completa foi produzida sem segredos;
+- [x] banco e estado do Storage foram preservados;
+- [x] checksums e criptografia foram verificados;
+- [x] a restauração foi executada em projeto isolado;
+- [x] RPC, RLS, catálogo e smoke test foram aprovados;
+- [x] RPO de 24 horas e RTO de 4 horas foram demonstrados;
+- [x] registro e evidências do teste foram preservados.
 
-Este documento encerra o desenho da estratégia, mas não substitui o primeiro backup e o
-primeiro teste real, que são gates da RC1.
+O primeiro ciclo real foi concluído em 2026-08-02. O pacote criptografado foi preservado
+na pasta privada `MASSARI BACKUPS` do Google Drive operacional, sob a conta
+`massarimassas@gmail.com`, e sua cópia remota foi validada pelo SHA-256
+`6619a577852efb88de8ccd01af1c021676affddacb3e213ca60c20e3128b72ed`. O teste de
+restauração isolada comprovou RTO de 10 minutos e 26 segundos. Consulte o relatório
+referenciado abaixo para as evidências completas.
 
 ## 20. Referências
 
 - [Runbook operacional](./runbook.md)
 - [Processo de release](./release-process.md)
+- [Primeiro teste real de restauração](./restore-tests/2026-08-02-initial-restore-validation.md)
 - [ADR-005 — Estratégia de Storage](../adr/ADR-005-storage-strategy.md)
 - [ADR-006 — Convenções de banco](../adr/ADR-006-database-conventions.md)
 - [ADR-012 — Contrato do catálogo público](../adr/ADR-012-public-catalog-contract.md)
