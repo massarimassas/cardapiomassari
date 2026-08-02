@@ -125,7 +125,27 @@ O contrato público retornou a loja `massari`, `contract_version = 1` e
 O RPO corresponde ao instante do backup produzido no mesmo teste. Como o sistema ainda
 não persiste pedidos, o objetivo inicial de 24 horas permanece adequado.
 
-## 8. Pendências para aprovação integral da Sprint 3B.5
+## 8. Custódia criptografada e cópia off-site
+
+A geração foi empacotada em ZIP e criptografada com AES-256-GCM, com derivação de chave
+por scrypt. A chave foi guardada separadamente pelo responsável de negócio e não foi
+incluída no repositório, no Google Drive, no pacote ou neste relatório.
+
+| Artefato | Tamanho | SHA-256 |
+| --- | ---: | --- |
+| `massari-production-20260802-133510.zip` | 15.933 B | `4483fc819a77c740446d7a5f4af52c566ae521b93985cd2439605e831eab9525` |
+| `massari-production-20260802-133510.zip.aes256gcm` | 16.005 B | `6619a577852efb88de8ccd01af1c021676affddacb3e213ca60c20e3128b72ed` |
+
+O pacote criptografado foi descriptografado em memória e o conteúdo resultante coincidiu
+com o SHA-256 do ZIP original. Em seguida, o pacote e seu arquivo `.sha256` foram enviados
+para a pasta privada `MASSARI BACKUPS` do Google Drive operacional da conta
+`massarimassas@gmail.com`.
+
+A cópia foi baixada novamente pela integração do Google Drive: tamanho remoto de 16.005 B
+e SHA-256 `6619a577852efb88de8ccd01af1c021676affddacb3e213ca60c20e3128b72ed`, idêntico ao
+artefato local. Nenhum link público foi criado.
+
+## 9. Critérios de aprovação da Sprint 3B.5
 
 - [x] backup real produzido;
 - [x] checksums registrados;
@@ -135,13 +155,14 @@ não persiste pedidos, o objetivo inicial de 24 horas permanece adequado.
 - [x] RTO registrado;
 - [x] procedimento atualizado com as lacunas encontradas;
 - [x] rotacionar a senha do projeto temporário antes de reutilizá-lo;
-- [ ] empacotar e criptografar a geração;
-- [ ] copiar o pacote para destino off-site aprovado e conferir checksum;
-- [ ] revisar e mesclar a Pull Request #3.
+- [x] empacotar e criptografar a geração;
+- [x] copiar o pacote para destino off-site aprovado e conferir checksum;
+- [x] revisar e mesclar a Pull Request #3 (`c73e0fa`).
 
-## 9. Conclusão
+## 10. Conclusão
 
-O mecanismo de restauração foi **tecnicamente aprovado**, com RTO muito inferior ao
-objetivo. A Sprint 3B.5 permanece operacionalmente aberta até concluir custódia off-site,
-e governança da Pull Request #3. A credencial temporária foi rotacionada após o teste e
-validada por uma nova conexão de leitura à RPC restaurada.
+O mecanismo de backup e restauração foi **operacionalmente aprovado**, com RTO muito
+inferior ao objetivo, criptografia verificada e cópia off-site confirmada por checksum.
+A credencial temporária foi rotacionada após o teste e validada por uma nova conexão de
+leitura à RPC restaurada. Todos os critérios da Sprint 3B.5 foram atendidos; o Marco 3B
+fica apto ao encerramento e o projeto pode avançar para a RC1.

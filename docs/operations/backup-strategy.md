@@ -512,17 +512,21 @@ Observações e ações necessárias:
 A Sprint 3B.5 e a estratégia de backup só podem ser consideradas operacionalmente
 aprovadas para RC1 quando:
 
-- [ ] destino off-site e responsáveis foram definidos;
-- [ ] uma geração completa foi produzida sem segredos;
-- [ ] banco e estado do Storage foram preservados;
-- [ ] checksums e criptografia foram verificados;
-- [ ] a restauração foi executada em projeto isolado;
-- [ ] RPC, RLS, catálogo e smoke test foram aprovados;
-- [ ] RPO de 24 horas e RTO de 4 horas foram demonstrados;
-- [ ] registro e evidências do teste foram preservados.
+- [x] destino off-site e responsáveis foram definidos;
+- [x] uma geração completa foi produzida sem segredos;
+- [x] banco e estado do Storage foram preservados;
+- [x] checksums e criptografia foram verificados;
+- [x] a restauração foi executada em projeto isolado;
+- [x] RPC, RLS, catálogo e smoke test foram aprovados;
+- [x] RPO de 24 horas e RTO de 4 horas foram demonstrados;
+- [x] registro e evidências do teste foram preservados.
 
-Este documento encerra o desenho da estratégia, mas não substitui o primeiro backup e o
-primeiro teste real, que são gates da RC1.
+O primeiro ciclo real foi concluído em 2026-08-02. O pacote criptografado foi preservado
+na pasta privada `MASSARI BACKUPS` do Google Drive operacional, sob a conta
+`massarimassas@gmail.com`, e sua cópia remota foi validada pelo SHA-256
+`6619a577852efb88de8ccd01af1c021676affddacb3e213ca60c20e3128b72ed`. O teste de
+restauração isolada comprovou RTO de 10 minutos e 26 segundos. Consulte o relatório
+referenciado abaixo para as evidências completas.
 
 ## 20. Referências
 
