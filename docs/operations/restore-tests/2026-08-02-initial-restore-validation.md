@@ -131,9 +131,9 @@ A geração foi empacotada em ZIP e criptografada com AES-256-GCM, com derivaç�
 por scrypt. A chave foi guardada separadamente pelo responsável de negócio e não foi
 incluída no repositório, no Google Drive, no pacote ou neste relatório.
 
-| Artefato | Tamanho | SHA-256 |
-| --- | ---: | --- |
-| `massari-production-20260802-133510.zip` | 15.933 B | `4483fc819a77c740446d7a5f4af52c566ae521b93985cd2439605e831eab9525` |
+| Artefato                                           |  Tamanho | SHA-256                                                            |
+| -------------------------------------------------- | -------: | ------------------------------------------------------------------ |
+| `massari-production-20260802-133510.zip`           | 15.933 B | `4483fc819a77c740446d7a5f4af52c566ae521b93985cd2439605e831eab9525` |
 | `massari-production-20260802-133510.zip.aes256gcm` | 16.005 B | `6619a577852efb88de8ccd01af1c021676affddacb3e213ca60c20e3128b72ed` |
 
 O pacote criptografado foi descriptografado em memória e o conteúdo resultante coincidiu
