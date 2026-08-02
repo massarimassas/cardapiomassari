@@ -10,6 +10,7 @@
     "dev": "npm run dev --workspace @massari/web",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "health:check": "node scripts/health-check.mjs",
     "lint": "npm run lint --workspace @massari/web",
     "typecheck": "npm run typecheck --workspace @massari/web"
   },
