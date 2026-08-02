@@ -134,7 +134,7 @@ não persiste pedidos, o objetivo inicial de 24 horas permanece adequado.
 - [x] pgTAP 17/17;
 - [x] RTO registrado;
 - [x] procedimento atualizado com as lacunas encontradas;
-- [ ] rotacionar a senha do projeto temporário antes de reutilizá-lo;
+- [x] rotacionar a senha do projeto temporário antes de reutilizá-lo;
 - [ ] empacotar e criptografar a geração;
 - [ ] copiar o pacote para destino off-site aprovado e conferir checksum;
 - [ ] revisar e mesclar a Pull Request #3.
@@ -143,4 +143,5 @@ não persiste pedidos, o objetivo inicial de 24 horas permanece adequado.
 
 O mecanismo de restauração foi **tecnicamente aprovado**, com RTO muito inferior ao
 objetivo. A Sprint 3B.5 permanece operacionalmente aberta até concluir custódia off-site,
-rotação da credencial temporária e governança da Pull Request #3.
+e governança da Pull Request #3. A credencial temporária foi rotacionada após o teste e
+validada por uma nova conexão de leitura à RPC restaurada.
