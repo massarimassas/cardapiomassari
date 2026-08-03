@@ -22,6 +22,9 @@ export function StoreHeader({ settings, status, store }: StoreHeaderProps) {
               className="store-hero__logo"
               src="/assets/massari/Logo_Massari_Verde.svg"
               alt={store.name}
+              fetchPriority="high"
+              height="480"
+              width="1920"
             />
           </div>
         </div>

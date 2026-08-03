@@ -37,9 +37,53 @@ export function App() {
 
   if (catalogQuery.isPending) {
     return (
-      <main className="app-state" aria-live="polite">
-        <span className="loading-mark" aria-hidden="true" />
-        <p>Preparando o cardápio...</p>
+      <main aria-busy="true" aria-live="polite">
+        <header className="store-hero catalog-loading" aria-label="Preparando o cardápio">
+          <Container className="store-hero__content">
+            <div className="store-hero__brand">
+              <div className="store-hero__identity">
+                <p className="eyebrow">Massa artesanal</p>
+                <img
+                  alt="Massari"
+                  className="store-hero__logo"
+                  fetchPriority="high"
+                  height="480"
+                  src="/assets/massari/Logo_Massari_Verde.svg"
+                  width="1920"
+                />
+              </div>
+            </div>
+
+            <div className="store-hero__intro" aria-hidden="true">
+              <span className="catalog-loading__line catalog-loading__line--badge" />
+              <span className="catalog-loading__line catalog-loading__line--text" />
+              <span className="catalog-loading__line catalog-loading__line--short" />
+            </div>
+
+            <div className="store-hero__details" aria-hidden="true">
+              <span className="catalog-loading__line catalog-loading__line--detail" />
+            </div>
+          </Container>
+        </header>
+
+        <div className="category-navigation" aria-hidden="true">
+          <Container className="category-navigation__content catalog-loading__navigation">
+            <span className="catalog-loading__pill" />
+            <span className="catalog-loading__pill" />
+            <span className="catalog-loading__cart" />
+          </Container>
+        </div>
+
+        <Container className="catalog-content catalog-loading__content" aria-hidden="true">
+          <span className="catalog-loading__line catalog-loading__line--eyebrow" />
+          <span className="catalog-loading__line catalog-loading__line--heading" />
+          <div className="catalog-loading__grid">
+            <span className="catalog-loading__card" />
+            <span className="catalog-loading__card" />
+          </div>
+        </Container>
+
+        <p className="visually-hidden">Preparando o cardápio...</p>
       </main>
     );
   }

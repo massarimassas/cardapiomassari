@@ -121,13 +121,112 @@ p {
   line-height: 1.6;
 }
 
-.loading-mark {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 3px solid var(--color-cream-200);
-  border-top-color: var(--color-green-800);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.catalog-loading__line,
+.catalog-loading__pill,
+.catalog-loading__cart,
+.catalog-loading__card {
+  display: block;
+  border-radius: 999px;
+  background: rgb(44 84 37 / 10%);
+}
+
+.catalog-loading__line {
+  height: 0.9rem;
+}
+
+.catalog-loading__line--badge {
+  width: 7rem;
+  height: 1.7rem;
+}
+
+.catalog-loading__line--text {
+  width: min(100%, 20rem);
+  margin-top: 1.2rem;
+}
+
+.catalog-loading__line--short {
+  width: min(72%, 14rem);
+  margin-top: 0.8rem;
+}
+
+.catalog-loading__line--detail {
+  width: min(100%, 22rem);
+}
+
+.catalog-loading__navigation {
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.catalog-loading__pill {
+  width: 7rem;
+  height: 2.75rem;
+}
+
+.catalog-loading__cart {
+  width: 7.5rem;
+  height: 2.75rem;
+  margin-left: auto;
+}
+
+.catalog-loading__content {
+  min-height: 38rem;
+  padding-top: 3rem;
+}
+
+.catalog-loading__line--eyebrow {
+  width: 8rem;
+  height: 0.75rem;
+}
+
+.catalog-loading__line--heading {
+  width: 10rem;
+  height: 2rem;
+  margin-top: 0.75rem;
+}
+
+.catalog-loading__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.catalog-loading__card {
+  min-height: 15rem;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 56rem) {
+  .catalog-loading__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 38rem) {
+  .catalog-loading__cart {
+    width: 3rem;
+  }
+
+  .catalog-loading__content {
+    min-height: 30rem;
+  }
+
+  .catalog-loading__card {
+    min-height: 10rem;
+  }
 }
 
 .site-footer {
@@ -141,10 +240,4 @@ p {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
