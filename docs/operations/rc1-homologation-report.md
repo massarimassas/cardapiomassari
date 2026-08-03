@@ -6,7 +6,7 @@ Commit candidato: `a6a6343ffdc47007646e6d5236a85c253e7f3c59`
 URL: `https://cardapiomassari.pages.dev/`  
 Plano: `docs/operations/rc1-homologation-plan.md`
 
-Atualização da Sprint 4.4: commit candidato `6cfc84fd972b662973222972fa76ec2380ba37af`,
+Atualização da Sprint 4.4: commit de implementação `025e527`,
 PR #5 e preview isolada do Cloudflare. Os gates de performance foram reexecutados em
 build equivalente ao publicado, com as variáveis públicas de produção mantidas apenas
 na memória do processo local.

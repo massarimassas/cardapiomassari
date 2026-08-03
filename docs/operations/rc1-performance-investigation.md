@@ -283,8 +283,8 @@ ampla.
 
 ## 9. Resultado da Sprint 4.4
 
-As três intervenções P0 foram aprovadas e implementadas no commit
-`6cfc84fd972b662973222972fa76ec2380ba37af`, sem ampliar o escopo:
+As três intervenções P0 foram aprovadas e implementadas no commit `025e527`, sem ampliar
+o escopo:
 
 - preload do SVG do logo no HTML inicial com `fetchpriority="high"`;
 - prioridade alta e dimensões intrínsecas nas duas renderizações do logo;
